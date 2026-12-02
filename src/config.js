@@ -12,7 +12,6 @@ const env = window.env || {
 //   'https://search.api.staging.fellesdatakatalog.digdir.no';
 // env.STATISTICS_SERVICE_HOST =
 //   'https://statistics.api.staging.fellesdatakatalog.digdir.no';
-// env.CMS_API_HOST = 'https://cms-fellesdatakatalog.digdir.no';
 // env.FDK_CMS_BASE_URI = 'https://cms.staging.fellesdatakatalog.digdir.no';
 // env.ORGANIZATION_HOST =
 //   'https://organization-bff.staging.fellesdatakatalog.digdir.no';
@@ -35,7 +34,6 @@ const defaultToFdkPortalBaseUri = host => (host ? { host } : fdkPortalBaseUri);
 const config = {
   apiApi: defaultToFdkPortalBaseUri(env.API_API_HOST),
   catalogApi: defaultToFdkPortalBaseUri(env.CATALOG_API_HOST),
-  cmsApi: { host: env.CMS_API_HOST },
   cmsV2Api: { host: env.FDK_CMS_BASE_URI },
   conceptApi: defaultToFdkPortalBaseUri(env.CONCEPT_API_HOST),
   datasetApi: defaultToFdkPortalBaseUri(env.DATASET_API_HOST),
