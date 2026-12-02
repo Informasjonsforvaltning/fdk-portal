@@ -8,6 +8,8 @@ import Context from './context';
 
 import { Cookie } from './enums';
 
+const contextValue = { service };
+
 interface Props extends ReactCookieProps {}
 
 const TranslationsProvider: FC<PropsWithChildren<Props>> = ({
@@ -44,10 +46,8 @@ const TranslationsProvider: FC<PropsWithChildren<Props>> = ({
   }, []);
 
   return isInitialised ? (
-    <Context.Provider value={{ service }}>{children}</Context.Provider>
-  ) : (
-    <></>
-  );
+    <Context.Provider value={contextValue}>{children}</Context.Provider>
+  ) : null;
 };
 
 export default compose<FC>(memo, withCookies)(TranslationsProvider);

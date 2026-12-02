@@ -1,5 +1,10 @@
 import styled, { css } from 'styled-components';
-import { SearchFieldProps } from './search-field';
+
+interface SearchFieldProps {
+  ariaLabel?: string;
+  error?: boolean;
+  iconPos?: 'left' | 'right';
+}
 
 const SearchField = styled.div<SearchFieldProps>`
   min-width: 10rem;

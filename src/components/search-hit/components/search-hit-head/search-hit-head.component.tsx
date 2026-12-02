@@ -53,9 +53,7 @@ export const SearchHitHead: FC<Props> = ({
         <SC.Header>
           {title && (
             <SC.Title>
-              <a href={buildDetailHref(type, id)}>
-                {getTranslateText(title)}
-              </a>
+              <a href={buildDetailHref(type, id)}>{getTranslateText(title)}</a>
             </SC.Title>
           )}
           {isAuthoritative && (

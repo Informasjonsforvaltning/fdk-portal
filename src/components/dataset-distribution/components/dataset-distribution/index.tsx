@@ -186,11 +186,7 @@ const DatasetDistribution: FC<Props> = ({
         )}
         {pageUri && (
           <SC.Section>
-            <Link
-              href={pageUri}
-              external
-              data-testid={testIds.moreInfo}
-            >
+            <Link href={pageUri} external data-testid={testIds.moreInfo}>
               {translations.dataset.distribution.page}
             </Link>
           </SC.Section>

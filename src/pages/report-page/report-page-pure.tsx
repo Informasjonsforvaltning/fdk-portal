@@ -60,20 +60,9 @@ export const ReportPagePure: FC<Props> = ({
   const [activeTab, setActiveTab] = useState(Variant.DATASET);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Debug: Log when component mounts
-  useEffect(() => {
-    console.log(
-      'Reports page: Component mounted, isLoading =',
-      isLoading,
-      'resolved =',
-      resolved
-    );
-  }, []);
-
   // Hide spinner when resolved
   useEffect(() => {
     if (resolved) {
-      console.log('Reports page: resolved = true, hiding spinner');
       setIsLoading(false);
     }
   }, [resolved]);
@@ -89,12 +78,6 @@ export const ReportPagePure: FC<Props> = ({
         Object.keys(informationModelsReport).length > 0);
 
     if (hasAnyData) {
-      console.log('Reports page: has data, hiding spinner', {
-        datasetsReport,
-        dataServicesReport,
-        conceptsReport,
-        informationModelsReport
-      });
       setIsLoading(false);
     }
   }, [

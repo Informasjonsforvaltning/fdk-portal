@@ -5,6 +5,8 @@ import service from '../../services/auth';
 
 import Context from './context';
 
+const contextValue = { service };
+
 const AuthProvider: FC<PropsWithChildren<any>> = ({ children }) => {
   const [isInitialised, setIsInitialised] = useState(false);
 
@@ -19,7 +21,7 @@ const AuthProvider: FC<PropsWithChildren<any>> = ({ children }) => {
     }
   }, []);
 
-  return <Context.Provider value={{ service }}>{children}</Context.Provider>;
+  return <Context.Provider value={contextValue}>{children}</Context.Provider>;
 };
 
 export default compose<FC>(memo)(AuthProvider);
