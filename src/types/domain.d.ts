@@ -926,6 +926,13 @@ export interface MetadataQualityAggregationScore {
   max_score: number;
 }
 
+/** Average score for one MQA dimension over all of an organization's datasets. */
+export interface OrganizationQualityDimensionScore {
+  id: string;
+  score: number;
+  percentage: number;
+}
+
 export interface OrganizationCountsAndRating {
   organization: {
     organizationId: string;
@@ -940,10 +947,11 @@ export interface OrganizationCountsAndRating {
     newCount: number;
     authoritativeCount: number;
     openCount: number;
-    quality: {
+    quality?: {
       score: number;
       percentage: number;
-    };
+      dimensions?: OrganizationQualityDimensionScore[];
+    } | null;
   };
   dataservices: {
     totalCount: number;

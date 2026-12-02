@@ -135,6 +135,14 @@ const Table = styled.table`
   }
 `;
 
+const TruncationNotice = styled.p`
+  margin-bottom: ${theme.spacing('S16')};
+
+  & > a {
+    margin-left: ${theme.spacing('S4')};
+  }
+`;
+
 const TableHead = styled.thead``;
 
 const TableBody = styled.tbody``;
@@ -317,6 +325,7 @@ export default {
   Subtitle,
   Section,
   Table,
+  TruncationNotice,
   TableHead,
   TableBody,
   MetadataCellContents,

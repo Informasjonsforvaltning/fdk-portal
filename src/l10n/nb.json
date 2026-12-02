@@ -919,6 +919,8 @@
     "whatIsMetadataQualityFaqDescription": "Metadatakvalitet er ment som et hjelpeverktøy til dataeiere slik at de kan vurdere metadata mot ulike indikatorer.",
     "whatIsMetadataQualityFaqLink": "Lær mer om metadatakvalitet",
     "averageRatingForOrganization": "Gjennomsnitt for virksomheten",
+    "datasetsShownOfTotal": "Viser {shown} av totalt {total} datasettbeskrivelser, gjennomsnittet for virksomheten gjelder alle datasettbeskrivelsene.",
+    "seeAllDatasetsInSearch": "Se alle datasettbeskrivelsene i søket",
     "organisationName": "Virksomhetsnavn",
     "organisationNumber": "Organisasjonsnummer",
     "organisationForm": "Organisasjonsform",

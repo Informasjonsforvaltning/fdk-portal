@@ -15,8 +15,11 @@ import withOrganization, {
 import withErrorBoundary from '../../../../components/with-error-boundary';
 import ErrorPage from '../../../error-page';
 
+import { getConfig } from '../../../../config';
+
 import { getTranslateText as translate } from '../../../../lib/translateText';
 import translations from '../../../../lib/localization';
+import { buildSearchUrl, SearchSet } from '../../../../lib/search-url';
 
 import { PATHNAME_GUIDANCE_METADATA } from '../../../../constants/constants';
 
@@ -30,6 +33,7 @@ import {
 } from '../../../../types';
 
 import {
+  Filter,
   MetadataQualityDimension,
   MetadataQualityRatingCategory
 } from '../../../../types/enums';
@@ -45,13 +49,14 @@ interface Props
     DatasetScoresProps,
     RouteComponentProps<RouteParams> {}
 
-const determineAggregationRatingIcon = (
-  score: MetadataQualityAggregationScore[] | null | undefined
-) => {
-  const calcScore: number =
-    score?.reduce((prev, curr) => prev + curr.score, 0) ?? 0;
+/**
+ * Number of datasets listed in the table. The organization-wide averages come
+ * from fdk-organization-bff and cover all of the organization's datasets.
+ */
+const DATASETS_PAGE_SIZE = 50;
 
-  switch (mapScoreToRatingCategory(calcScore)) {
+const determineOrganizationRatingIcon = (score: number | undefined) => {
+  switch (mapScoreToRatingCategory(score ?? 0)) {
     case MetadataQualityRatingCategory.EXCELLENT:
       return <SC.ExcellentQualityIcon />;
     case MetadataQualityRatingCategory.GOOD:
@@ -80,18 +85,6 @@ export const determineRatingIcon = (
   return <SC.PoorQualityIcon />;
 };
 
-const calculateAggregationRatingPercentage = (
-  score: MetadataQualityAggregationScore[] | undefined
-) => {
-  const totals = score?.reduce(
-    (prev, curr) => [prev[0] + curr.score, prev[1] + curr.max_score],
-    [0, 0]
-  ) ?? [0, 0];
-  const [calcScore, calcMaxScore] = totals;
-
-  return calcMaxScore === 0 ? 0 : Math.round((calcScore / calcMaxScore) * 100);
-};
-
 export const calculateRatingPercentage = (
   score:
     | MetadataQualityScore
@@ -107,7 +100,11 @@ export const calculateRatingPercentage = (
 
 const DatasetsPage: FC<Props> = ({
   organization,
-  organizationActions: { getOrganizationRequested: getOrganization },
+  rating,
+  organizationActions: {
+    getOrganizationRequested: getOrganization,
+    getOrganizationRatingRequested: getRating
+  },
   datasets,
   datasetsActions: { getDatasetsRequested: getDatasets },
   datasetScores,
@@ -118,11 +115,18 @@ const DatasetsPage: FC<Props> = ({
   },
   history: { push }
 }) => {
-  // const isTransportportal = getConfig().isNapProfile;
+  const isTransportportal = getConfig().isNapProfile;
 
   useLayoutEffect(() => {
     if (organization?.organizationId !== organizationId) {
       getOrganization(organizationId);
+    }
+
+    if (rating?.organization?.organizationId !== organizationId) {
+      getRating(
+        organizationId,
+        isTransportportal ? 'transportportal' : undefined
+      );
     }
   }, []);
 
@@ -133,7 +137,7 @@ const DatasetsPage: FC<Props> = ({
     ) {
       getDatasets({
         orgPath: organization.orgPath,
-        size: organization.orgPath?.length
+        size: DATASETS_PAGE_SIZE
       });
     }
   }, [organization?.organizationId]);
@@ -159,6 +163,19 @@ const DatasetsPage: FC<Props> = ({
       ])
   );
 
+  const organizationRating =
+    rating?.organization?.organizationId === organizationId ? rating : null;
+  const quality = organizationRating?.datasets?.quality;
+  const totalDatasets = organizationRating?.datasets?.totalCount ?? 0;
+  const shownDatasets = datasets?.length ?? 0;
+
+  const organizationDimensionPercentage = (dimension: string) => {
+    const percentage = quality?.dimensions?.find(
+      ({ id }) => id === dimension
+    )?.percentage;
+    return percentage === undefined ? '–' : `${percentage}%`;
+  };
+
   return (
     <SC.DatasetsPage id='content' className='container'>
       <SC.Title>
@@ -179,6 +196,21 @@ const DatasetsPage: FC<Props> = ({
         }
       </SC.Subtitle>
       <SC.Section>
+        {totalDatasets > shownDatasets && shownDatasets > 0 && (
+          <SC.TruncationNotice>
+            {translations.formatString(
+              translations.metadataQualityPage.datasetsShownOfTotal,
+              { shown: shownDatasets, total: totalDatasets }
+            )}
+            <Link
+              href={buildSearchUrl(SearchSet.DATASETS, {
+                [Filter.ORGPATH]: organization?.orgPath
+              })}
+            >
+              {translations.metadataQualityPage.seeAllDatasetsInSearch}
+            </Link>
+          </SC.TruncationNotice>
+        )}
         <SC.Table>
           <SC.TableHead>
             <tr>
@@ -267,19 +299,14 @@ const DatasetsPage: FC<Props> = ({
             </SC.TableBody>
           )}
         </SC.Table>
-        {datasetScores?.aggregations && (
+        {quality && (
           <SC.RatingSummary>
             <div>
               {translations.metadataQualityPage.averageRatingForOrganization}
             </div>
             <SC.MetadataCellContents>
-              {determineAggregationRatingIcon(datasetScores?.aggregations)}
-              <span>
-                {calculateAggregationRatingPercentage(
-                  datasetScores?.aggregations
-                )}
-                %
-              </span>
+              {determineOrganizationRatingIcon(quality.score)}
+              <span>{quality.percentage}%</span>
             </SC.MetadataCellContents>
             {[
               MetadataQualityDimension.ACCESSIBILITY,
@@ -289,9 +316,7 @@ const DatasetsPage: FC<Props> = ({
               MetadataQualityDimension.REUSABILITY
             ].map(dimension => (
               <div key={dimension}>
-                {`${calculateRatingPercentage(
-                  datasetScores?.aggregations.find(({ id }) => id === dimension)
-                )}%`}
+                {organizationDimensionPercentage(dimension)}
               </div>
             ))}
           </SC.RatingSummary>
