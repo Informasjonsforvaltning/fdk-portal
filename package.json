@@ -46,7 +46,7 @@
     }
   },
   "overrides": {
-    "websocket-driver": "^0.7.5",
+    "websocket-driver": "^0.8.3",
     "postcss": "^8.5.18",
     "immutable": "^5.1.0",
     "json5": "2.2.3",
@@ -54,7 +54,8 @@
     "fast-uri": "^3.1.6",
     "axios": "^1.20.0",
     "graphql-config": {
-      "brace-expansion": "^5.0.7"
+      "brace-expansion": "^5.0.7",
+      "minimatch": "^11.0.10"
     },
     "semver": "^7.6.2",
     "serialize-javascript": "^7.0.5",
@@ -86,7 +87,15 @@
     "@graphql-tools/executor-legacy-ws": "^1.1.35",
     "follow-redirects": "^1.16.2",
     "launch-editor": "^2.14.2",
-    "sanitize-html": "2.18.1"
+    "sanitize-html": "2.18.1",
+    "i18next": "^26.3.4",
+    "http-proxy-middleware": "^2.0.12",
+    "ws": "^8.23.1",
+    "body-parser": "^1.20.9",
+    "cross-spawn@^6.0.0": "^6.0.10",
+    "cross-spawn@^7.0.0": "^7.1.2",
+    "terser": "^5.51.3",
+    "yaml@^2.0.0": "^2.8.3"
   },
   "dependencies": {
     "@apollo/client": "^3.12.4",
