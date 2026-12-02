@@ -910,6 +910,8 @@
     "whatIsMetadataQualityFaqDescription": "Metadata quality is meant to be an indicator data owners can use to evaluate the quality of their data.",
     "whatIsMetadataQualityFaqLink": "Learn more about metadata quality",
     "averageRatingForOrganization": "Average rating for organization",
+    "datasetsShownOfTotal": "Showing {shown} of {total} dataset descriptions, the average for the organization covers all dataset descriptions.",
+    "seeAllDatasetsInSearch": "See all dataset descriptions in search",
     "organisationName": "Organization name",
     "organisationNumber": "Organization number",
     "organisationForm": "Organization form",
