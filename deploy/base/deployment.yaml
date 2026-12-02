@@ -54,11 +54,6 @@ spec:
                 secretKeyRef:
                   name: commonurl
                   key: FDK_STATISTICS_SERVICE_BASE_URI
-            - name: CMS_API_HOST
-              valueFrom:
-                secretKeyRef:
-                  name: commonurl
-                  key: CMS_API_BASE_URI
             - name: ORGANIZATION_HOST
               valueFrom:
                 secretKeyRef:
