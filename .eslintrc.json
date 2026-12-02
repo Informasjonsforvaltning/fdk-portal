@@ -105,6 +105,7 @@
     "camelcase": "off",
     "class-methods-use-this": "off",
     "import/prefer-default-export": "off",
+    "no-console": ["warn", { "allow": ["warn", "error"] }],
     "import/extensions": [
       "error",
       "ignorePackages",
@@ -115,6 +116,7 @@
         "tsx": "never"
       }
     ],
+    "react/jsx-no-useless-fragment": ["error", { "allowExpressions": true }],
     "react/jsx-filename-extension": [
       "error",
       {
@@ -137,6 +139,12 @@
       "rules": {
         "no-unused-expressions": "off",
         "react/function-component-definition": "off"
+      }
+    },
+    {
+      "files": ["**/redux/reducer.ts"],
+      "rules": {
+        "default-param-last": "off"
       }
     },
     {

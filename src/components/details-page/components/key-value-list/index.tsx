@@ -17,7 +17,7 @@ import SeeAlso from '../RelatedConcepts/SeeAlso';
 
 const KeyValueList: FC<PropsWithChildren<any>> = ({ children, ...props }) => {
   const hasChildren = React.Children.count(children) > 0;
-  if (!hasChildren) return (<></>);
+  if (!hasChildren) return null;
   return (
     <SC.List {...props}>
       {Children.map(children, child =>
@@ -34,6 +34,6 @@ const KeyValueList: FC<PropsWithChildren<any>> = ({ children, ...props }) => {
       )}
     </SC.List>
   );
-}
+};
 
 export default memo(KeyValueList);

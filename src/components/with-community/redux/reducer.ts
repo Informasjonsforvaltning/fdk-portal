@@ -65,7 +65,6 @@ export default function reducer(
         fromJS(action.payload.requestCategory)
       );
     case GET_REQUEST_CATEGORY_FAILED:
-
     default:
       return state;
   }

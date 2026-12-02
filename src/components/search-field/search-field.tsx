@@ -2,8 +2,6 @@ import React, { FC, ChangeEvent, useState, KeyboardEvent } from 'react';
 import { Input, SearchField as StyledSearchField, SvgWrapper } from './styled';
 import MagnifyingGlassSVG from './MagnifyingGlass.svg';
 
-type IconPosType = 'left' | 'right';
-
 interface SearchFieldProps {
   ariaLabel: string;
   placeholder?: string;
@@ -11,7 +9,6 @@ interface SearchFieldProps {
   startIcon?: JSX.Element;
   endIcon?: JSX.Element;
   onSearchSubmit?: (inputValue: string) => void | any;
-  iconPos?: IconPosType;
 }
 
 const SearchField: FC<SearchFieldProps> = ({

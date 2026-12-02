@@ -5,10 +5,12 @@ import service from '../../services/logging';
 
 import Context from './context';
 
+const contextValue = { service };
+
 interface Props {}
 
 const LoggingProvider: FC<PropsWithChildren<Props>> = ({ children }) => (
-  <Context.Provider value={{ service }}>{children}</Context.Provider>
+  <Context.Provider value={contextValue}>{children}</Context.Provider>
 );
 
 export default compose<FC>(memo)(LoggingProvider);

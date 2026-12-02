@@ -1,4 +1,4 @@
-// eslint-disable-next-line @typescript-eslint/no-var-requires
+// eslint-disable-next-line @typescript-eslint/no-var-requires, global-require
 const React = require('react') as typeof import('react');
 
 // Lightweight polyfill for React.useId in React 17
@@ -14,5 +14,3 @@ if (typeof (React as any).useId !== 'function') {
 }
 
 export {};
-
-

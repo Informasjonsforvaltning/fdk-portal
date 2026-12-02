@@ -176,7 +176,9 @@ const ResultsPage: FC<PropsWithChildren<Props>> = ({
                     {[FeedType.RSS, FeedType.ATOM].map(type => (
                       <SC.FeedLink
                         key={type}
-                        href={`${FDK_PORTAL_BASE_URI}/datasets.${type}${filterFeedParams(location.search)}`}
+                        href={`${FDK_PORTAL_BASE_URI}/datasets.${type}${filterFeedParams(
+                          location.search
+                        )}`}
                       >
                         {localization.feedType[type]}
                         <SC.FeedIcon />

@@ -3,7 +3,7 @@ import { render } from '@testing-library/react';
 
 import * as renderers from './renderers';
 
-type Renderer = typeof renderers[keyof typeof renderers] | typeof render;
+type Renderer = (typeof renderers)[keyof typeof renderers] | typeof render;
 
 interface StyleRule {
   property: string;
