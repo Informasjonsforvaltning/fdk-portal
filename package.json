@@ -86,7 +86,7 @@
     "@graphql-tools/executor-legacy-ws": "^1.1.35",
     "follow-redirects": "^1.16.2",
     "launch-editor": "^2.14.2",
-    "sanitize-html": "2.18.1",
+    "sanitize-html": "2.18.2",
     "i18next": "^26.3.4",
     "http-proxy-middleware": "^2.0.12",
     "ws": "^8.23.1",
@@ -97,7 +97,8 @@
     "yaml@^2.0.0": "^2.8.3",
     "minimatch@^10.0.0": "^11.0.10",
     "minimatch@^9.0.0": "^11.0.10",
-    "cheerio": "1.0.0-rc.12"
+    "cheerio": "1.0.0-rc.12",
+    "domutils@^4.0.2": "4.1.2"
   },
   "dependencies": {
     "@apollo/client": "^3.12.4",
@@ -165,7 +166,7 @@
     "regenerator-runtime": "^0.14.1",
     "rehype-raw": "^6.1.1",
     "remark-gfm": "^3.0.1",
-    "sanitize-html": "2.18.1",
+    "sanitize-html": "2.18.2",
     "sass": "^1.105.1",
     "styled-components": "^5.3.11",
     "url": "^0.11.4",
