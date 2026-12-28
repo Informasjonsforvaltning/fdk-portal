@@ -52,7 +52,7 @@
     "json5": "2.2.3",
     "svgo": "^3.3.5",
     "fast-uri": "^3.1.6",
-    "axios": "^1.20.0",
+    "axios": "^1.22.0",
     "graphql-config": {
       "brace-expansion": "^5.0.7"
     },
@@ -120,7 +120,7 @@
     "@redux-devtools/extension": "^3.3.0",
     "@types/react-document-meta": "^3.0.5",
     "apexcharts": "^3.54.1",
-    "axios": "^1.20.0",
+    "axios": "^1.22.0",
     "bootstrap": "^5.3.3",
     "buffer": "^6.0.3",
     "caniuse-lite": "^1.0.30001690",
